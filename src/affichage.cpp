@@ -3,9 +3,9 @@
 
 #include <limits>
 
-#include "devis.hpp"   // validerLigne (exercice 4) sera utile a lireDevis
+#include "devis.hpp" // validerLigne (exercice 4) sera utile a lireDevis
 
-bool lireEntier(const std::string& texte, std::int64_t& v)
+bool lireEntier(const std::string &texte, std::int64_t &v)
 {
     // TODO : attention, std::stoll accepte des espaces au debut et un '+' : verifiez vous-meme la syntaxe.
     if (texte.empty())
@@ -27,8 +27,8 @@ bool lireEntier(const std::string& texte, std::int64_t& v)
 
     std::uint64_t valeur = 0;
     const std::uint64_t limite = negatif
-        ? static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max()) + 1
-        : static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max());
+                                     ? static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max()) + 1
+                                     : static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max());
 
     for (; i < texte.size(); ++i)
     {
@@ -104,7 +104,7 @@ std::string formaterMontant(Montant m)
     return resultat;
 }
 
-std::string aDroite(const std::string& s, std::size_t largeur)
+std::string aDroite(const std::string &s, std::size_t largeur)
 {
     // TODO
     if (s.size() >= largeur)
@@ -114,7 +114,7 @@ std::string aDroite(const std::string& s, std::size_t largeur)
     return std::string(largeur - s.size(), ' ') + s;
 }
 
-std::string aGauche(const std::string& s, std::size_t largeur)
+std::string aGauche(const std::string &s, std::size_t largeur)
 {
     // TODO
     if (s.size() >= largeur)
@@ -124,13 +124,13 @@ std::string aGauche(const std::string& s, std::size_t largeur)
     return s + std::string(largeur - s.size(), ' ');
 }
 
-std::string afficherTotaux(const Totaux& t, bool exonere)
+std::string afficherTotaux(const Totaux &t, bool exonere)
 {
     // TODO : 5 lignes, chacune = aGauche(libelle, 22) + aDroite(formaterMontant(...), 12) + "\n".
     std::string resultat;
     resultat += aGauche("Total HT brut", 22) + aDroite(formaterMontant(t.htBrut), 12) + "\n";
 
-    std::string remise = "-" + formaterMontant(t.remise);
+    std::string remise = t.remise == 0 ? "0" : "-" + formaterMontant(t.remise);
     resultat += aGauche("Remise", 22) + aDroite(remise, 12) + "\n";
 
     resultat += aGauche("Net HT", 22) + aDroite(formaterMontant(t.htNet), 12) + "\n";
@@ -142,7 +142,7 @@ std::string afficherTotaux(const Totaux& t, bool exonere)
     return resultat;
 }
 
-bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
+bool lireDevis(std::istream &in, Devis &d, std::vector<std::string> &erreurs)
 {
     // TODO : voir l'annexe A du sujet (format du fichier et liste des messages).
     //        Utilisez std::getline, decouper() (fourni), lireEntier(), validerLigne().
@@ -174,8 +174,7 @@ bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
             std::size_t separateur = ligneTexte.find(';');
             if (separateur == std::string::npos)
             {
-                erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                  + " : nombre de champs incorrect (attendu 2)");
+                erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : nombre de champs incorrect (attendu 2)");
             }
             else
             {
@@ -199,8 +198,7 @@ bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
         {
             if (champs.size() != 2)
             {
-                erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                  + " : nombre de champs incorrect (attendu 2)");
+                erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : nombre de champs incorrect (attendu 2)");
             }
             else if (champs[1].empty())
             {
@@ -217,8 +215,7 @@ bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
         {
             if (champs.size() != 5)
             {
-                erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                  + " : nombre de champs incorrect (attendu 5)");
+                erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : nombre de champs incorrect (attendu 5)");
                 continue;
             }
 
@@ -239,14 +236,12 @@ bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
 
                 if (!lireEntier(champs[3], ligne.quantite))
                 {
-                    erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                      + " : entier invalide : '" + champs[3] + "'");
+                    erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : entier invalide : '" + champs[3] + "'");
                     continue;
                 }
                 if (!lireEntier(champs[4], ligne.prixUnitaire))
                 {
-                    erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                      + " : entier invalide : '" + champs[4] + "'");
+                    erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : entier invalide : '" + champs[4] + "'");
                     continue;
                 }
             }
@@ -257,20 +252,17 @@ bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
 
                 if (!lireEntier(champs[2], ligne.quantite))
                 {
-                    erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                      + " : entier invalide : '" + champs[2] + "'");
+                    erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : entier invalide : '" + champs[2] + "'");
                     continue;
                 }
                 if (!lireEntier(champs[3], ligne.personnes))
                 {
-                    erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                      + " : entier invalide : '" + champs[3] + "'");
+                    erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : entier invalide : '" + champs[3] + "'");
                     continue;
                 }
                 if (!lireEntier(champs[4], ligne.prixUnitaire))
                 {
-                    erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                      + " : entier invalide : '" + champs[4] + "'");
+                    erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : entier invalide : '" + champs[4] + "'");
                     continue;
                 }
             }
@@ -288,8 +280,7 @@ bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
         {
             if (champs.size() != 2)
             {
-                erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                  + " : nombre de champs incorrect (attendu 2)");
+                erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : nombre de champs incorrect (attendu 2)");
                 continue;
             }
 
@@ -313,14 +304,12 @@ bool lireDevis(std::istream& in, Devis& d, std::vector<std::string>& erreurs)
             }
             else
             {
-                erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                                  + " : valeur TVA invalide (OUI ou NON)");
+                erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : valeur TVA invalide (OUI ou NON)");
             }
         }
         else
         {
-            erreurs.push_back("ligne " + std::to_string(numeroLigne)
-                              + " : mot-cle inconnu : " + champs[0]);
+            erreurs.push_back("ligne " + std::to_string(numeroLigne) + " : mot-cle inconnu : " + champs[0]);
         }
     }
 
